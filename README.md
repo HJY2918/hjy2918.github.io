@@ -4,7 +4,7 @@ Bilingual academic homepage for Jiangyong Hu, School of Automation, Southeast Un
 
 ## Local preview
 
-Open `index.html` in a browser. The profile photo, research figures, CVs and citations live in this repository. No package installation or build is required.
+Open `index.html` in a browser. The profile photo, research figures and citations live in this repository. No package installation or build is required.
 
 ## GitHub Pages
 
@@ -31,8 +31,6 @@ See [GitHub Pages quickstart](https://docs.github.com/en/pages/quickstart).
 | `assets/3DAcrobot.gif` | Spatial Acrobot balancing animation |
 | `assets/PPAbaishang2.png` | Rings robot swing-up and stabilization sequence |
 | `assets/postures.jpg` | Equilibrium postures of the spatial two-link robot |
-| `files/Jiangyong-Hu-CV.pdf` | English CV |
-| `files/Jiangyong-Hu-CV-ZH.pdf` | 中文学术简历 |
 | `files/publications.bib` | Collection of the four displayed citations |
 
 Keep each paper’s on-page BibTeX and the complete bibliography in sync. The page has no analytics or third-party scripts.
