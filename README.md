@@ -21,9 +21,15 @@ See [GitHub Pages quickstart](https://docs.github.com/en/pages/quickstart).
 | --- | --- |
 | `index.html` | Short biography, publications and individual citations |
 | `assets/style.css` | Typography, layout and responsive breakpoints |
-| `assets/main.js` | English / Chinese switch |
+| `assets/main.js` | Language switch, figure previews and video chapters |
 | `assets/jiangyong-hu.jpg` | Portrait |
-| `assets/go2-experiment.png` | Unitree Go2 rough-terrain trials |
+| `assets/go2_videos.mp4` | Go2 experiments. Update the chapter links in `index.html` if the cut changes. |
+| `assets/go2-poster.jpg` | Preview frame from the Go2 lateral impact test |
+| `assets/kuangjia2.png` | On-manifold MPC control framework |
+| `assets/impact-fig6.png` | Impact-Aware, Fig. 6. Ground impact robustness test |
+| `assets/impact-framework.jpg` | Impact-Aware, Fig. 3. IRCMPC control architecture |
+| `assets/3DAcrobot.gif` | Spatial Acrobot balancing animation |
+| `assets/PPAbaishang2.png` | Rings robot swing-up and stabilization sequence |
 | `assets/postures.jpg` | Equilibrium postures of the spatial two-link robot |
 | `files/Jiangyong-Hu-CV.pdf` | English CV |
 | `files/Jiangyong-Hu-CV-ZH.pdf` | 中文学术简历 |

@@ -28,12 +28,27 @@ i { margin: 0 4px; color: #686868; font-style: normal; }
 section { margin-top: 44px; }
 h2 { font-size: 22px; line-height: 1.25; margin: 0 0 24px; letter-spacing: -.3px; }
 article + article { margin-top: 24px; }
-.featured { display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 25px; align-items: center; }
+.featured { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 25px; align-items: center; }
 .featured + .featured { margin-top: 33px; }
-.visual { display: block; width: 100%; }
-.visual img { display: block; width: 100%; }
-.go2 img { aspect-ratio: 744/275; object-fit: cover; object-position: center top; }
-.balance { width: 92%; margin: 0 auto; }
+.visual, .framework { display: block; width: 100%; cursor: zoom-in; }
+.visual img, .go2 img, .go2 video { display: block; width: 100%; height: auto; }
+.balance { max-width: 168px; margin: 0 auto; }
+.go2 dialog {
+  border: 0; border-radius: 8px; padding: 0; color: inherit;
+  width: min(94vw, 1024px); max-width: none; max-height: 94dvh;
+}
+.go2 dialog::backdrop { background: rgb(10 17 25 / 72%); }
+.go2 header { display: flex; align-items: center; justify-content: space-between; padding: 8px 15px; }
+.go2 button { background: none; border: 0; font: inherit; padding: 6px 0; }
+.go2 header button { white-space: nowrap; margin-left: 10px; }
+.video-slot { width: 100%; aspect-ratio: 16 / 9; background: url("go2-poster.jpg") center / cover; }
+.go2 video { aspect-ratio: 16 / 9; background: black; }
+.go2 dialog video { max-height: 66dvh; }
+.chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; padding: 6px 10px; }
+.go2 .figure-dialog { width: min(96vw, 1600px); }
+#impact-test { width: min(96vw, 110dvh, 1200px); }
+#impact-controller { width: min(96vw, 140dvh, 1250px); }
+.figure-dialog > a:last-child { display: block; padding: 12px 15px; text-align: center; }
 .entry { min-width: 0; line-height: 1.36; }
 .entry p { margin-top: 10px; line-height: 1.42; }
 h3 { text-wrap: balance; font-size: inherit; line-height: 1.35; font-weight: 700; margin-bottom: 2px; }
@@ -60,8 +75,10 @@ pre { font: 12px/1.4 Consolas, monospace; background: #f6f7f8; padding: 10px; ma
   section { margin-top: 34px; }
   h2 { font-size: 21px; margin-bottom: 19px; }
   .featured { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 15px; }
-  .visual { max-width: 310px; margin: 0 auto; }
-  .balance { max-width: 215px; }
+  .visual { max-width: 280px; margin: 0 auto; }
+  .balance { max-width: 185px; }
+  .go2 .visual { max-width: 100%; }
+  .chapters { font-size: 13px; column-gap: 14px; }
   .entry { line-height: 1.43; }
   .entry p { line-height: 1.48; }
 }
