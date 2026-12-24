@@ -8,7 +8,7 @@ Open `index.html` in a browser. The profile photo, research figures and citation
 
 ## GitHub Pages
 
-Use the user-site repository `HJY2918.github.io`. Keep `index.html`, `assets/` and `files/` at the repository root. In **Settings → Pages**, select **Deploy from a branch** with **main** and **/(root)**.
+Use the user-site repository `jiangyong-hu.github.io`. Keep `index.html`, `assets/` and `files/` at the repository root. In **Settings → Pages**, select **Deploy from a branch** with **main** and **/(root)**.
 
 - English version at `/?lang=en`
 - 中文版位于 `/?lang=zh`
