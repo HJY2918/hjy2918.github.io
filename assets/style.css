@@ -33,15 +33,11 @@ article + article { margin-top: 24px; }
 .visual, .framework { display: block; width: 100%; cursor: zoom-in; }
 .visual img, .go2 img, .go2 video { display: block; width: 100%; height: auto; }
 .balance { max-width: 168px; margin: 0 auto; }
-.experiment-preview { display: block; position: relative; width: min(100%, 150px); margin: auto; }
-.experiment-preview img { display: block; width: 100%; height: auto; }
-.play-label {
-  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-  padding: 5px 10px; border-radius: 16px; white-space: nowrap;
-  color: white; background: rgb(0 0 0 / 76%); font-size: 13px;
+#acrobot .video-slot {
+  max-width: 180px; margin: 0 auto; aspect-ratio: 720 / 896;
+  background: url("acrobot-poster.jpg") center / cover;
 }
-.play-label::before { content: ""; display: inline-block; margin-right: 6px; border: 5px solid transparent; border-left: 8px solid; border-right: 0; }
-.experiment-preview:is(:hover, :focus-visible) .play-label { background: #1169b1; }
+#acrobot video { display: block; width: 100%; height: auto; }
 #acrobot .resources { margin-top: 10px; }
 #acrobot .resources a { white-space: nowrap; }
 .featured dialog {
@@ -53,7 +49,7 @@ article + article { margin-top: 24px; }
 .featured dialog button { background: none; border: 0; font: inherit; padding: 6px 0; }
 .featured dialog header button { white-space: nowrap; margin-left: 10px; }
 #acrobot-demo { width: min(94vw, 65dvh, 720px); }
-#acrobot-demo video { display: block; width: 100%; height: auto; max-height: 80dvh; background: black; }
+#acrobot-demo video { max-height: 80dvh; background: black; }
 .video-slot { width: 100%; aspect-ratio: 16 / 9; background: url("go2-poster.jpg") center / cover; }
 .go2 video { aspect-ratio: 16 / 9; background: black; }
 .go2 dialog video { max-height: 66dvh; }
@@ -88,7 +84,10 @@ pre { font: 12px/1.4 Consolas, monospace; background: #f6f7f8; padding: 10px; ma
   section { margin-top: 34px; }
   h2 { font-size: 21px; margin-bottom: 19px; }
   .featured { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 15px; }
-  .experiment-preview { width: min(100%, 248px); }
+  #acrobot { display: grid; grid-template-columns: 35% minmax(0, 1fr); gap: 12px; }
+  #acrobot .resources { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 13px; }
+  #acrobot .resources i { display: none; }
+  #acrobot .resources a { white-space: normal; }
   .visual { max-width: 280px; margin: 0 auto; }
   .balance { max-width: 185px; }
   .go2 .visual { max-width: 100%; }

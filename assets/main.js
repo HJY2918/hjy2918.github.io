@@ -1,25 +1,36 @@
 'use strict';
 const langButton = document.getElementById('language');
-const params = new URLSearchParams(location.search);
+const pageUrl = new URL(location.href);
 function updateLanguage(code) {
   document.documentElement.lang = code;
   document.title = code === 'en' ? 'Jiangyong Hu | 胡江勇' : '胡江勇 | Jiangyong Hu';
+  if (/^https?:$/.test(pageUrl.protocol)) {
+    pageUrl.searchParams.delete('v');
+    if (code === 'en') pageUrl.searchParams.delete('lang');
+    else pageUrl.searchParams.set('lang', 'zh');
+    if (pageUrl.search !== location.search) {
+      pageUrl.hash = location.hash;
+      history.replaceState(null, '', pageUrl);
+    }
+  }
 }
-updateLanguage(params.get('lang') === 'zh' ? 'zh-CN' : 'en');
+updateLanguage(pageUrl.searchParams.get('lang') === 'zh' ? 'zh-CN' : 'en');
 langButton.hidden = false;
 langButton.addEventListener('click', () => {
-  const code = document.documentElement.lang === 'en' ? 'zh-CN' : 'en';
-  updateLanguage(code);
-  if (/^https?:$/.test(location.protocol)) {
-    const u = new URL(location.href);
-    u.searchParams.set('lang', code === 'en' ? 'en' : 'zh');
-    history.replaceState(null, '', u);
-  }
+  updateLanguage(document.documentElement.lang === 'en' ? 'zh-CN' : 'en');
 });
 
 const go2Video = document.getElementById('go2-video');
-const videoSlot = go2Video.parentElement;
 const experiments = document.getElementById('experiments');
+
+document.querySelectorAll('.video-slot').forEach(slot => {
+  const video = slot.querySelector('video');
+  video.addEventListener('play', () => {
+    document.querySelectorAll('video').forEach(other => {
+      if (other !== video) other.pause();
+    });
+  });
+});
 
 function playExperiment(video) {
   video.play().catch(error => {
@@ -34,10 +45,10 @@ document.querySelectorAll('[data-dialog]').forEach(link => {
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (dialog === experiments) {
-      experiments.querySelector('.chapters').before(go2Video);
-    } else {
-      go2Video.pause();
+    document.querySelectorAll('video').forEach(video => video.pause());
+    const inlineVideo = dialog.closest('article').querySelector('.video-slot video');
+    if (inlineVideo && !dialog.classList.contains('figure-dialog')) {
+      dialog.querySelector('header').after(inlineVideo);
     }
     dialog.showModal();
     const video = dialog.querySelector('video');
@@ -56,8 +67,10 @@ experiments.querySelectorAll('[data-start]').forEach(button => {
 });
 document.querySelectorAll('.featured dialog').forEach(dialog => {
   dialog.addEventListener('close', () => {
-    dialog.querySelector('video')?.pause();
-    if (dialog === experiments) videoSlot.append(go2Video);
+    const video = dialog.querySelector('video');
+    if (!video) return;
+    video.pause();
+    dialog.closest('article').querySelector('.video-slot')?.append(video);
   });
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
