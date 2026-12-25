@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Jiangyong Hu | 胡江勇</title>
   <meta name="description" content="Jiangyong Hu, Ph.D. student in the School of Automation at Southeast University. Research and publications in robot dynamics and control.">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/main.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <script src="assets/main.js?v=2" defer></script>
 </head>
 <body>
 <main>
@@ -153,10 +153,11 @@
   <section id="projects">
     <h2><span lang="en">Projects</span><span lang="zh-CN">研究项目</span></h2>
     <article class="featured" id="acrobot">
-      <a class="experiment-preview" href="assets/acrobot-web.mp4" data-dialog="acrobot-demo" data-start="0">
-        <img src="assets/acrobot-poster.jpg" width="720" height="896" alt="">
-        <span class="play-label"><span lang="en">Play video</span><span lang="zh-CN">播放实验</span> · 0:52</span>
-      </a>
+      <div class="video-slot">
+        <video controls playsinline preload="none" poster="assets/acrobot-poster.jpg" width="720" height="896" aria-labelledby="acrobot-title" src="assets/acrobot-web.mp4">
+          <a href="assets/acrobot-web.mp4">Acrobot (MP4)</a>
+        </video>
+      </div>
       <div class="entry">
         <h3 id="acrobot-title"><span lang="en">Swing-Up and Stabilization of the Acrobot via Angular Momentum Feedback</span><span lang="zh-CN">基于角动量反馈的 Acrobot 摆起与直立镇定</span></h3>
         <p>
@@ -174,9 +175,6 @@
           <strong id="acrobot-demo-title"><span lang="en">Acrobot under angular momentum feedback</span><span lang="zh-CN">Acrobot 角动量反馈控制实验</span></strong>
           <form method="dialog"><button autofocus><span lang="en">Close</span><span lang="zh-CN">关闭</span> ×</button></form>
         </header>
-        <video controls playsinline preload="none" poster="assets/acrobot-poster.jpg" width="720" height="896" aria-labelledby="acrobot-title" src="assets/acrobot-web.mp4">
-          <a href="assets/acrobot-web.mp4">Acrobot (MP4)</a>
-        </video>
       </dialog>
     </article>
   </section>
