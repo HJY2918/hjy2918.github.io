@@ -19,10 +19,12 @@ See [GitHub Pages quickstart](https://docs.github.com/en/pages/quickstart).
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Short biography, publications and individual citations |
+| `index.html` | Short biography, publications, individual citations and research projects |
 | `assets/style.css` | Typography, layout and responsive breakpoints |
 | `assets/main.js` | Language switch, figure previews and video chapters |
 | `assets/jiangyong-hu.jpg` | Portrait |
+| `assets/acrobot-web.mp4` | H.264 copy of the Acrobot experiment without the black bars. Update the chapter links and start times in `index.html` if the cut changes. |
+| `assets/acrobot-poster.jpg` | Acrobot swing-up preview frame |
 | `assets/go2_videos.mp4` | Go2 experiments. Update the chapter links in `index.html` if the cut changes. |
 | `assets/go2-poster.jpg` | Preview frame from the Go2 lateral impact test |
 | `assets/kuangjia2.png` | On-manifold MPC control framework |

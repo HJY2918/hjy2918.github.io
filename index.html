@@ -23,8 +23,8 @@
         <span lang="zh-CN">2025 年 10 月至 2026 年 10 月，我在国家留学基金管理委员会（CSC）的资助下，赴意大利比萨大学<a href="https://www.centropiaggio.unipi.it/">“E. Piaggio” 研究中心</a>担任访问学者，与 <a href="https://www.centropiaggio.unipi.it/~bicchi/">Antonio Bicchi 教授</a>合作开展研究。</span>
       </p>
       <p>
-        <span lang="en">My research focuses on robot dynamics and control, particularly underactuated robotics, legged locomotion, and aerial manipulation.</span>
-        <span lang="zh-CN">我主要研究机器人动力学与控制，重点关注欠驱动机器人、足式机器人运动和空中操作。</span>
+        <span lang="en">I study motion control for underactuated robots, with applications in legged locomotion and suspended aerial manipulation. My research interests include angular momentum feedback, geometric control, and compliant control.</span>
+        <span lang="zh-CN">我主要研究欠驱动机器人系统的运动控制，重点关注足式机器人运动和悬吊空中操作。我的研究兴趣包括角动量反馈、几何控制与柔顺控制。</span>
       </p>
       <div class="contact">
         <a href="mailto:jiangyong.hu@seu.edu.cn" title="jiangyong.hu@seu.edu.cn"><span lang="en">Email</span><span lang="zh-CN">邮箱</span></a> <i>/</i>
@@ -150,6 +150,36 @@
     </article>
   </section>
   <p class="bibliography"><a href="files/publications.bib" download="publications.bib"><span lang="en">Download all citations (.bib)</span><span lang="zh-CN">下载全部文献引用（.bib）</span></a></p>
+  <section id="projects">
+    <h2><span lang="en">Projects</span><span lang="zh-CN">研究项目</span></h2>
+    <article class="featured" id="acrobot">
+      <a class="experiment-preview" href="assets/acrobot-web.mp4" data-dialog="acrobot-demo" data-start="0">
+        <img src="assets/acrobot-poster.jpg" width="720" height="896" alt="">
+        <span class="play-label"><span lang="en">Play video</span><span lang="zh-CN">播放实验</span> · 0:52</span>
+      </a>
+      <div class="entry">
+        <h3 id="acrobot-title"><span lang="en">Swing-Up and Stabilization of the Acrobot via Angular Momentum Feedback</span><span lang="zh-CN">基于角动量反馈的 Acrobot 摆起与直立镇定</span></h3>
+        <p>
+          <span lang="en">A single angular momentum feedback law swings the Acrobot up from the hanging position and stabilizes it at the upright equilibrium. The experiment also shows how the same controller restores balance after repeated external disturbances.</span>
+          <span lang="zh-CN">在同一角动量反馈控制律作用下，Acrobot 从下垂位置摆起并稳定在直立平衡点。实机实验还展示了机器人在多次受到外力扰动后恢复直立平衡的过程。</span>
+        </p>
+        <div class="resources">
+          <a href="assets/acrobot-web.mp4#t=0" data-dialog="acrobot-demo" data-start="0"><span lang="en">Swing-up</span><span lang="zh-CN">摆起</span> (0:00)</a>
+          <i>/</i>
+          <a href="assets/acrobot-web.mp4#t=26" data-dialog="acrobot-demo" data-start="26"><span lang="en">Disturbance recovery</span><span lang="zh-CN">受扰恢复</span> (0:26)</a>
+        </div>
+      </div>
+      <dialog id="acrobot-demo" aria-labelledby="acrobot-demo-title">
+        <header>
+          <strong id="acrobot-demo-title"><span lang="en">Acrobot under angular momentum feedback</span><span lang="zh-CN">Acrobot 角动量反馈控制实验</span></strong>
+          <form method="dialog"><button autofocus><span lang="en">Close</span><span lang="zh-CN">关闭</span> ×</button></form>
+        </header>
+        <video controls playsinline preload="none" poster="assets/acrobot-poster.jpg" width="720" height="896" aria-labelledby="acrobot-title" src="assets/acrobot-web.mp4">
+          <a href="assets/acrobot-web.mp4">Acrobot (MP4)</a>
+        </video>
+      </dialog>
+    </article>
+  </section>
 </main>
 </body>
 </html>

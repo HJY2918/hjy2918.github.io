@@ -21,13 +21,13 @@ const go2Video = document.getElementById('go2-video');
 const videoSlot = go2Video.parentElement;
 const experiments = document.getElementById('experiments');
 
-function playExperiment() {
-  go2Video.play().catch(error => {
-    if (error.name === 'NotSupportedError') location.href = go2Video.src;
+function playExperiment(video) {
+  video.play().catch(error => {
+    if (error.name === 'NotSupportedError') location.href = video.src;
   });
 }
 
-document.querySelectorAll('.go2 [data-dialog]').forEach(link => {
+document.querySelectorAll('[data-dialog]').forEach(link => {
   const dialog = document.getElementById(link.dataset.dialog);
   if (!dialog.showModal) return;
   link.setAttribute('aria-haspopup', 'dialog');
@@ -40,21 +40,25 @@ document.querySelectorAll('.go2 [data-dialog]').forEach(link => {
       go2Video.pause();
     }
     dialog.showModal();
-    if (dialog === experiments) playExperiment();
+    const video = dialog.querySelector('video');
+    if (video) {
+      if (link.hasAttribute('data-start')) video.currentTime = Number(link.dataset.start);
+      playExperiment(video);
+    }
   });
 });
 
-experiments.addEventListener('close', () => {
-  go2Video.pause();
-  videoSlot.append(go2Video);
-});
 experiments.querySelectorAll('[data-start]').forEach(button => {
   button.addEventListener('click', () => {
     go2Video.currentTime = Number(button.dataset.start);
-    playExperiment();
+    playExperiment(go2Video);
   });
 });
-document.querySelectorAll('.go2 dialog').forEach(dialog => {
+document.querySelectorAll('.featured dialog').forEach(dialog => {
+  dialog.addEventListener('close', () => {
+    dialog.querySelector('video')?.pause();
+    if (dialog === experiments) videoSlot.append(go2Video);
+  });
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });

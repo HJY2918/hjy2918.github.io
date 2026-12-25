@@ -33,14 +33,27 @@ article + article { margin-top: 24px; }
 .visual, .framework { display: block; width: 100%; cursor: zoom-in; }
 .visual img, .go2 img, .go2 video { display: block; width: 100%; height: auto; }
 .balance { max-width: 168px; margin: 0 auto; }
-.go2 dialog {
+.experiment-preview { display: block; position: relative; width: min(100%, 150px); margin: auto; }
+.experiment-preview img { display: block; width: 100%; height: auto; }
+.play-label {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  padding: 5px 10px; border-radius: 16px; white-space: nowrap;
+  color: white; background: rgb(0 0 0 / 76%); font-size: 13px;
+}
+.play-label::before { content: ""; display: inline-block; margin-right: 6px; border: 5px solid transparent; border-left: 8px solid; border-right: 0; }
+.experiment-preview:is(:hover, :focus-visible) .play-label { background: #1169b1; }
+#acrobot .resources { margin-top: 10px; }
+#acrobot .resources a { white-space: nowrap; }
+.featured dialog {
   border: 0; border-radius: 8px; padding: 0; color: inherit;
   width: min(94vw, 1024px); max-width: none; max-height: 94dvh;
 }
-.go2 dialog::backdrop { background: rgb(10 17 25 / 72%); }
-.go2 header { display: flex; align-items: center; justify-content: space-between; padding: 8px 15px; }
-.go2 button { background: none; border: 0; font: inherit; padding: 6px 0; }
-.go2 header button { white-space: nowrap; margin-left: 10px; }
+.featured dialog::backdrop { background: rgb(10 17 25 / 72%); }
+.featured dialog header { display: flex; align-items: center; justify-content: space-between; padding: 8px 15px; }
+.featured dialog button { background: none; border: 0; font: inherit; padding: 6px 0; }
+.featured dialog header button { white-space: nowrap; margin-left: 10px; }
+#acrobot-demo { width: min(94vw, 65dvh, 720px); }
+#acrobot-demo video { display: block; width: 100%; height: auto; max-height: 80dvh; background: black; }
 .video-slot { width: 100%; aspect-ratio: 16 / 9; background: url("go2-poster.jpg") center / cover; }
 .go2 video { aspect-ratio: 16 / 9; background: black; }
 .go2 dialog video { max-height: 66dvh; }
@@ -75,6 +88,7 @@ pre { font: 12px/1.4 Consolas, monospace; background: #f6f7f8; padding: 10px; ma
   section { margin-top: 34px; }
   h2 { font-size: 21px; margin-bottom: 19px; }
   .featured { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 15px; }
+  .experiment-preview { width: min(100%, 248px); }
   .visual { max-width: 280px; margin: 0 auto; }
   .balance { max-width: 185px; }
   .go2 .visual { max-width: 100%; }
